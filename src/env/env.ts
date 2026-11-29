@@ -9,6 +9,10 @@ const envSchema = z.object({
   OWNER_NAME: z.string("Owner need a name"),
   OWNER_EMAIL: z.email("Entry a valid email"),
   OWNER_PASSWORD: z.string("Entry a valid password").min(8),
+
+  JWT_SECRET: z.string("Use a valid jwt secret"),
+  JWT_EXPIRES_IN: z.string('Use a valid value like "15min"'),
+  REFRESH_TOKEN_EXPIRES_IN_DAYS: z.coerce.number("Entry a valid number"),
 });
 
 const _env = envSchema.safeParse(process.env);

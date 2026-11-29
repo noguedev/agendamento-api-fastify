@@ -14,9 +14,10 @@ export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: varchar().notNull(),
   email: varchar().notNull(),
-  password_hash: varchar().notNull(),
+  passwordHash: varchar().notNull(),
+  // FIX: role need be not null
   role: userRoleEnum().default("EMPLOYEE"),
-  is_active: boolean("is_active").notNull().default(true),
+  isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at", {
     withTimezone: true,
   })

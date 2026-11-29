@@ -22,6 +22,7 @@ async function seedOwner() {
 
   const passwordHash = await passwordHasher.hashPassword(owner.PASSWORD);
 
+  // FIXME: fix owner is created as an employee
   await userRepository.create({
     name: owner.NAME,
     email: owner.EMAIl,
