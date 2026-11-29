@@ -3,6 +3,7 @@ import { PasswordHasher } from "../security/password.hash.js";
 import { TokenService } from "../security/token.service.js";
 import { RefreshTokenRepository } from "../refresh-tokens/refresh.token.repository.js";
 import { env } from "../env/env.js";
+import { InvalidCredentialsError } from "./errors/auth.errors.js";
 
 type LoginInput = {
   email: string;
@@ -23,7 +24,7 @@ export class AuthService {
     );
 
     if (!user || !user.isActive) {
-      throw new Error("Invalid credentials");
+      throw new InvalidCredentialsError();
     }
 
     const passwordIsValid = await this.passwordHasher.comparePassword(
@@ -32,7 +33,7 @@ export class AuthService {
     );
 
     if (!passwordIsValid) {
-      throw new Error("Invalid credentials");
+      throw new InvalidCredentialsError();
     }
 
     const accessToken = this.tokenService.generateAccessToken({

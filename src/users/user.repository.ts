@@ -1,6 +1,7 @@
 import type { Database } from "../db/database.types.js";
 import { eq } from "drizzle-orm";
 import { users } from "../db/schema.js";
+import type { User } from "../db/database.types.js";
 
 export class UserRepository {
   constructor(private readonly db: Database) {}
@@ -25,7 +26,7 @@ export class UserRepository {
     return user ?? null;
   }
 
-  async create(data: typeof users.$inferInsert) {
+  async create(data: User) {
     const [user] = await this.db.insert(users).values(data).returning();
 
     return user;
